@@ -901,6 +901,24 @@
     .mobile-nav-links a:hover, .mobile-nav-links a.active { background:rgba(255,255,255,.08); color:#ffd700; }
     .brand-logo-text { font-family:'Barlow Condensed',sans-serif; font-weight:900; font-size:24px; color:#111; text-transform:uppercase; letter-spacing:.04em; }
     @media (max-width:900px) { .hamburger { display:grid !important; place-items:center; } .nav-menu { display:none !important; } }
+  
+    /* ── HOLIDAY PROMO MODAL ── */
+    .promo-modal { position:fixed; inset:0; z-index:1100; display:none; align-items:center; justify-content:center; padding:16px; }
+    .promo-modal.open { display:flex; }
+    .promo-backdrop { position:absolute; inset:0; background:rgba(3,6,12,.78); backdrop-filter:blur(4px); opacity:0; transition:opacity .3s ease; }
+    .promo-card { position:relative; width:min(520px,100%); max-height:calc(100vh - 32px); display:flex; flex-direction:column; background:#0b1220; border:1px solid rgba(255,255,255,.14); border-radius:14px; overflow:hidden; box-shadow:0 30px 80px rgba(0,0,0,.65); opacity:0; transform:translateY(18px) scale(.97); transition:opacity .3s ease, transform .3s cubic-bezier(.22,.61,.36,1); }
+    .promo-modal.show .promo-backdrop { opacity:1; }
+    .promo-modal.show .promo-card { opacity:1; transform:none; }
+    .promo-img { display:block; width:100%; height:auto; min-height:0; object-fit:contain; flex:1 1 auto; background:#0b1220; }
+    .promo-close { position:absolute; top:10px; right:10px; z-index:2; width:38px; height:38px; display:grid; place-items:center; border-radius:50%; border:1px solid rgba(255,255,255,.3); background:rgba(5,7,11,.72); color:#fff; cursor:pointer; transition:background .2s, transform .2s; }
+    .promo-close:hover { background:#c8102e; transform:scale(1.06); }
+    .promo-close:focus-visible, .promo-btn:focus-visible { outline:3px solid #ffd700; outline-offset:2px; }
+    .promo-actions { display:flex; gap:10px; padding:12px 14px 14px; background:#0b1220; flex:0 0 auto; }
+    .promo-btn { flex:1; display:block; text-align:center; padding:13px 10px; border-radius:7px; font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:17px; letter-spacing:.07em; text-transform:uppercase; text-decoration:none; transition:filter .2s, transform .2s; }
+    .promo-btn:hover { filter:brightness(1.12); transform:translateY(-1px); }
+    .promo-btn-call { background:linear-gradient(180deg,#e0262c,#b30f1a); color:#fff; }
+    .promo-btn-book { background:#ffd700; color:#111; }
+    @media (prefers-reduced-motion:reduce) { .promo-backdrop, .promo-card { transition:none; } }
   </style>
 </head>
 <body>
@@ -1457,6 +1475,63 @@
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
       var p = location.pathname.split('/').pop() || 'index.html';
       o.querySelectorAll('a').forEach(function (a) { if (a.getAttribute('href') === p) a.classList.add('active'); });
+    })();
+  </script>
+
+  <!-- Holiday specials modal -->
+  <div class="promo-modal" id="promoModal" role="dialog" aria-modal="true" aria-label="Holiday service specials" hidden>
+    <div class="promo-backdrop" data-promo-close></div>
+    <div class="promo-card">
+      <button class="promo-close" type="button" aria-label="Close promotion" data-promo-close>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <img class="promo-img" src="img/holiday-specials.jpg" width="1042" height="1100"
+           alt="Gervin Tires and Auto Service Holiday Service Specials: new and used tires, auto repair, oil changes and tune-ups, brakes and suspension, tire repair and alignment. 1181 Main Street, Brockton MA. Call 508-510-6153.">
+      <div class="promo-actions">
+        <a class="promo-btn promo-btn-call" href="tel:5085106153">Call Now</a>
+        <a class="promo-btn promo-btn-book" href="schedule.html">Book Service</a>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var m = document.getElementById('promoModal');
+      if (!m) return;
+      var KEY = 'gervinHolidayPromoSeen', last = null;
+      try { if (sessionStorage.getItem(KEY)) return; } catch (e) {}
+
+      function open() {
+        last = document.activeElement;
+        m.hidden = false; m.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        requestAnimationFrame(function () { requestAnimationFrame(function () { m.classList.add('show'); }); });
+        var c = m.querySelector('.promo-close'); if (c) c.focus();
+        try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+      }
+      function close() {
+        m.classList.remove('show');
+        setTimeout(function () {
+          m.classList.remove('open'); m.hidden = true;
+          document.body.style.overflow = '';
+          if (last && last.focus) last.focus();
+        }, 250);
+      }
+      m.querySelectorAll('[data-promo-close]').forEach(function (el) { el.addEventListener('click', close); });
+      m.querySelectorAll('.promo-btn').forEach(function (el) { el.addEventListener('click', function () { document.body.style.overflow = ''; }); });
+      document.addEventListener('keydown', function (e) {
+        if (!m.classList.contains('open')) return;
+        if (e.key === 'Escape') close();
+        if (e.key === 'Tab') {
+          var f = m.querySelectorAll('button, a[href]'); if (!f.length) return;
+          var first = f[0], lastEl = f[f.length - 1];
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); lastEl.focus(); }
+          else if (!e.shiftKey && document.activeElement === lastEl) { e.preventDefault(); first.focus(); }
+        }
+      });
+      // Show shortly after the page loads
+      var img = m.querySelector('.promo-img');
+      var go = function () { setTimeout(open, 700); };
+      if (img.complete) go(); else { img.addEventListener('load', go); img.addEventListener('error', function () {}); }
     })();
   </script>
 </body>
