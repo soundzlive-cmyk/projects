@@ -461,7 +461,7 @@
           rgba(5,7,11,.12) 65%,
           rgba(5,7,11,.04) 100%
         ),
-        url('https://images.unsplash.com/photo-1504222490345-c075b6008014?w=1600&q=85&auto=format&fit=crop') right center/cover no-repeat;
+        url('img/2026-05-14_14h52_59.png') right center/cover no-repeat;
     }
 
     /* Logo badge overlaid on mechanic photo */
@@ -885,6 +885,22 @@
       .footer-grid > div:first-child { grid-column: 1; }
       .footer-bottom { justify-content: center; text-align: center; }
     }
+  
+    /* ── MOBILE NAV (drawer) ── */
+    .hamburger { display:none; background:none; border:none; color:#ffd700; cursor:pointer; padding:8px; border-radius:6px; }
+    .hamburger:hover { background:rgba(255,255,255,.1); }
+    .mobile-nav-overlay { display:none; position:fixed; inset:0; z-index:1000; }
+    .mobile-nav-overlay.open { display:block; }
+    .mobile-nav-backdrop { position:absolute; inset:0; background:rgba(0,0,0,.6); }
+    .mobile-nav-drawer { position:absolute; top:0; right:0; bottom:0; width:min(320px,85vw); background:#0e1520; border-left:1px solid rgba(255,255,255,.1); display:flex; flex-direction:column; padding:24px 20px; transform:translateX(100%); transition:transform .28s cubic-bezier(.22,.61,.36,1); }
+    .mobile-nav-overlay.open .mobile-nav-drawer { transform:translateX(0); }
+    .mobile-nav-close { align-self:flex-end; background:none; border:none; color:rgba(255,255,255,.6); cursor:pointer; padding:6px; margin-bottom:24px; }
+    .mobile-nav-close:hover { color:#fff; }
+    .mobile-nav-links { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:4px; }
+    .mobile-nav-links a { display:block; padding:13px 16px; font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:18px; letter-spacing:.08em; text-transform:uppercase; color:rgba(255,255,255,.85); border-radius:6px; text-decoration:none; }
+    .mobile-nav-links a:hover, .mobile-nav-links a.active { background:rgba(255,255,255,.08); color:#ffd700; }
+    .brand-logo-text { font-family:'Barlow Condensed',sans-serif; font-weight:900; font-size:24px; color:#111; text-transform:uppercase; letter-spacing:.04em; }
+    @media (max-width:900px) { .hamburger { display:grid !important; place-items:center; } .nav-menu { display:none !important; } }
   </style>
 </head>
 <body>
@@ -940,7 +956,7 @@
         <a href="#" aria-label="Instagram" style="color:#ffd700;padding:8px;border-radius:6px;display:grid;place-items:center;transition:background .2s;" onmouseover="this.style.background='rgba(255,255,255,.1)'" onmouseout="this.style.background='transparent'">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
         </a>
-        <button class="hamburger" aria-label="Open menu">
+        <button class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
       </div>
@@ -982,7 +998,7 @@
 
               <div class="tire-slide">
                 <img
-                  src="https://s7d1.scene7.com/is/image/GoodyearSitesProd/Eagle_F1_SuperCar_3R_13931?fmt=png-alpha&bgc=ffffff00&qlt=90&wid=900"
+                  src="https://s7d1.scene7.com/is/image/GoodyearSitesProd/Eagle_F1_SuperCar_3R_13931?fmt=png-alpha&bgc=ffffff00&qlt=90&wid=900" onerror="this.onerror=null;this.src='img/2026-05-14_14h53_40.png'"
                   alt="Goodyear Eagle F1 SuperCar 3R"
                   width="900" height="900"
                 />
@@ -992,7 +1008,7 @@
 
               <div class="tire-slide">
                 <img
-                  src="https://s7d1.scene7.com/is/image/GoodyearSitesProd/Discoverer_Enduramax_24487?fmt=png-alpha&bgc=ffffff00&qlt=90&wid=900"
+                  src="https://s7d1.scene7.com/is/image/GoodyearSitesProd/Discoverer_Enduramax_24487?fmt=png-alpha&bgc=ffffff00&qlt=90&wid=900" onerror="this.onerror=null;this.src='img/2026-05-14_14h53_40.png'"
                   alt="Goodyear Discoverer EnduraMax"
                   width="900" height="900"
                 />
@@ -1002,7 +1018,7 @@
 
               <div class="tire-slide">
                 <img
-                  src="https://s7d1.scene7.com/is/image/GoodyearSitesProd/Endeavor_24498?fmt=png-alpha&bgc=ffffff00&qlt=90&wid=900"
+                  src="https://s7d1.scene7.com/is/image/GoodyearSitesProd/Endeavor_24498?fmt=png-alpha&bgc=ffffff00&qlt=90&wid=900" onerror="this.onerror=null;this.src='img/2026-05-14_14h53_40.png'"
                   alt="Goodyear Endeavor"
                   width="900" height="900"
                 />
@@ -1012,7 +1028,7 @@
 
               <div class="tire-slide">
                 <img
-                  src="https://s7d1.scene7.com/is/image/GoodyearSitesProd/Wrangler_Duratrac_RT_24913?fmt=png-alpha&bgc=ffffff00&qlt=90&wid=900"
+                  src="https://s7d1.scene7.com/is/image/GoodyearSitesProd/Wrangler_Duratrac_RT_24913?fmt=png-alpha&bgc=ffffff00&qlt=90&wid=900" onerror="this.onerror=null;this.src='img/2026-05-14_14h53_40.png'"
                   alt="Goodyear Wrangler DuraTrac RT"
                   width="900" height="900"
                 />
@@ -1152,6 +1168,7 @@
           <img class="brand-logo" role="listitem"
             src="https://s7d1.scene7.com/is/image/GoodyearSitesProd/brand-logo?fmt=png-alpha&qlt=85&wid=300"
             alt="Goodyear"
+            onerror="this.onerror=null;this.outerHTML='<span class=&quot;brand-logo-text&quot;>'+this.alt+'</span>'"
           />
 
           <!-- Toyo Tires — official logo from Toyo CDN -->
@@ -1165,6 +1182,7 @@
           <img class="brand-logo" role="listitem"
             src="https://www.nittotire.com/media/ij3l5cph/header-nitto-logo.svg"
             alt="Nitto"
+            onerror="this.onerror=null;this.outerHTML='<span class=&quot;brand-logo-text&quot;>'+this.alt+'</span>'"
           />
 
           <!-- Falken — official logo from falkentire.com assets -->
@@ -1178,6 +1196,7 @@
           <img class="brand-logo" role="listitem"
             src="https://cdn.cookielaw.org/logos/f4343256-7240-4740-84a1-f79ed2e293f3/5b34911e-b9a7-4673-b52c-b7bab6f5ca0d/5c37cc95-ece4-4e81-b04e-a2a3dd5d3dbb/yokohamalogo.png"
             alt="Yokohama"
+            onerror="this.onerror=null;this.outerHTML='<span class=&quot;brand-logo-text&quot;>'+this.alt+'</span>'"
           />
 
         </div>
@@ -1409,5 +1428,36 @@
     })();
   </script>
 
+
+  <div class="mobile-nav-overlay" id="mobileNav" role="dialog" aria-modal="true" aria-label="Navigation menu">
+    <div class="mobile-nav-backdrop" id="mobileNavBackdrop"></div>
+    <div class="mobile-nav-drawer">
+      <button class="mobile-nav-close" id="mobileNavClose" aria-label="Close menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <ul class="mobile-nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="tires.html">Tires</a></li>
+        <li><a href="services.html">Automotive Repair</a></li>
+        <li><a href="resources.html">Knowledge Center</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="schedule.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var o = document.getElementById('mobileNav'), b = document.getElementById('hamburgerBtn');
+      if (!o || !b) return;
+      var bd = document.getElementById('mobileNavBackdrop'), c = document.getElementById('mobileNavClose');
+      function open()  { o.classList.add('open');  document.body.style.overflow = 'hidden'; b.setAttribute('aria-expanded','true'); }
+      function close() { o.classList.remove('open'); document.body.style.overflow = ''; b.setAttribute('aria-expanded','false'); }
+      b.addEventListener('click', open); c.addEventListener('click', close); bd.addEventListener('click', close);
+      o.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', close); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+      var p = location.pathname.split('/').pop() || 'index.html';
+      o.querySelectorAll('a').forEach(function (a) { if (a.getAttribute('href') === p) a.classList.add('active'); });
+    })();
+  </script>
 </body>
 </html>
